@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <title>小朋友轉盤</title>
+  <style>
+    body { font-family: sans-serif; text-align: center; margin-top: 50px; }
+    .wheel {
+      width: 300px; height: 300px;
+      border-radius: 50%; border: 5px solid #333;
+      position: relative; overflow: hidden;
+      transform: rotate(0deg);
+      transition: transform 4s ease-out;
+      margin: 20px auto;
+    }
+    .wheel div {
+      position: absolute;
+      width: 50%; height: 50%;
+      transform-origin: 100% 100%;
+      background: lightcoral;
+      clip-path: polygon(0 0, 100% 0, 100% 100%);
+    }
+    .wheel div:nth-child(2) { transform: rotate(90deg); background: lightblue; }
+    .wheel div:nth-child(3) { transform: rotate(180deg); background: lightgreen; }
+    .wheel div:nth-child(4) { transform: rotate(270deg); background: khaki; }
+    .pointer {
+      width: 0; height: 0;
+      border-left: 20px solid transparent;
+      border-right: 20px solid transparent;
+      border-bottom: 30px solid red;
+      margin: 0 auto;
+    }
+    button { padding: 10px 20px; font-size: 16px; }
+  </style>
+</head>
+<body>
+  <h1>小朋友轉盤</h1>
+  <div class="pointer"></div>
+  <div class="wheel" id="wheel">
+    <div>1</div>
+    <div>2</div>
+    <div>3</div>
+    <div>4</div>
+  </div>
+  <button onclick="spin()">轉一下</button>
+
+  <script>
+    function spin() {
+      const wheel = document.getElementById("wheel");
+      // 👉 在這裡決定結果 (0=第一區, 1=第二區, 2=第三區, 3=第四區)
+      const resultIndex = 2;  
+      const segment = 360 / 4; 
+      const targetAngle = (360 - resultIndex * segment) + (360 * 5); // 轉 5 圈再停
+      wheel.style.transform = `rotate(${targetAngle}deg)`;
+    }
+  </script>
+</body>
+</html>
